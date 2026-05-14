@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+INSTALLER_URL="https://raw.githubusercontent.com/jbetala7/oss-contributor-claude/main/install.sh"
+
+if ! command -v curl >/dev/null 2>&1; then
+  echo "error: curl is required" >&2
+  exit 1
+fi
+
+curl -fsSL "$INSTALLER_URL" | bash -s -- --jayesh
+
+if ! command -v gh >/dev/null 2>&1; then
+  echo ""
+  echo "GitHub CLI is required for PR publishing/auth."
+  echo "Install it from https://cli.github.com, then run:"
+  echo "  gh auth login --web"
+  exit 0
+fi
+
+if ! gh auth status >/dev/null 2>&1; then
+  gh auth login --web
+fi
+
+gh auth status
